@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="mod/kbsimulator/db" VERSION="20240101" COMMENT="Base de données du simulateur KB Academy">
+  <TABLES>
+
+    <TABLE NAME="kbsimulator" COMMENT="Instances de l'activité KB Simulator">
+      <FIELDS>
+        <FIELD NAME="id"               TYPE="int"  LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="course"           TYPE="int"  LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="name"             TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="intro"            TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="introformat"      TYPE="int"  LENGTH="4"  NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="mistral_api_key"  TYPE="char" LENGTH="255" NOTNULL="false"/>
+        <FIELD NAME="duration_minutes" TYPE="int"  LENGTH="4"  NOTNULL="true" DEFAULT="60"/>
+        <FIELD NAME="timecreated"      TYPE="int"  LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timemodified"     TYPE="int"  LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="course" UNIQUE="false" FIELDS="course"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="kbsimulator_submissions" COMMENT="Soumissions des étudiants">
+      <FIELDS>
+        <FIELD NAME="id"             TYPE="int"  LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="kbsimulatorid"  TYPE="int"  LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="userid"         TYPE="int"  LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="reponse_t1"     TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="reponse_t2"     TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="reponse_t3"     TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="correction_ia"  TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="timecreated"    TYPE="int"  LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary"        TYPE="primary" FIELDS="id"/>
+        <KEY NAME="kbsimulatorid"  TYPE="foreign" FIELDS="kbsimulatorid" REFTABLE="kbsimulator" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="userid" UNIQUE="false" FIELDS="userid"/>
+      </INDEXES>
+    </TABLE>
+
+  </TABLES>
+</XMLDB>
